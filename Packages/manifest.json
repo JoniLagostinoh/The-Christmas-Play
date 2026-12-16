@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.inclux.games-accessibility": "file:C:/Users/Joni/Downloads/INCLUX_Games_Accessibility_Unity_0.3.1/com.inclux.games-accessibility",
+    "com.inclux.games-accessibility": "file:../INCLUX_Games_Accessibility_Unity_0.3.1/com.inclux.games-accessibility",
     "com.unity.2d.animation": "13.0.4",
     "com.unity.2d.aseprite": "3.0.1",
     "com.unity.2d.psdimporter": "12.0.1",

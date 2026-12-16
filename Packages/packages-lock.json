@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.inclux.games-accessibility": {
-      "version": "file:C:/Users/Joni/Downloads/INCLUX_Games_Accessibility_Unity_0.3.1/com.inclux.games-accessibility",
+      "version": "file:../INCLUX_Games_Accessibility_Unity_0.3.1/com.inclux.games-accessibility",
       "depth": 0,
       "source": "local",
       "dependencies": {}

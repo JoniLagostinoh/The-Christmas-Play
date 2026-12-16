@@ -1,0 +1,11 @@
+{
+  "name": "com.inclux.games-accessibility",
+  "version": "0.3.1",
+  "displayName": "INCLUX - Games Accessibility",
+  "description": "Verifica as regras básicas das Game Accessibility Guidelines num projeto Unity e cria um relatório em português.",
+  "unity": "2022.3",
+  "author": {
+    "name": "INCLUX",
+    "url": "https://inclux.pt"
+  }
+}
