@@ -2,7 +2,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class BaseActor : Draggable
+public class BaseActor : MonoBehaviour
 {
   
     public enum ActorRole
@@ -24,18 +24,17 @@ public class BaseActor : Draggable
     [SerializeField] Sprite Body;
 
 
+    
 
 
-
-    protected override void Awake()
+    void Awake()
     {
-        base.Awake();
         restPosition = transform.position;
     }
 
     private void Start()
     {
-        transform.parent = null;
+     //   transform.parent = null;
         transform.position = restPosition;
 
 
@@ -50,7 +49,7 @@ public class BaseActor : Draggable
 
 
 
-    void ACtorSelected()
+    void ActorSelected()
     {
 
     }

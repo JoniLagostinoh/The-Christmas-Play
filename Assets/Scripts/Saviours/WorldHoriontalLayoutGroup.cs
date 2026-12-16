@@ -5,6 +5,13 @@ public class WorldHorizontalLayout : MonoBehaviour
 {
     [SerializeField] public float spacing = 1.5f;
     [SerializeField] public bool centerAlign = true;
+    [SerializeField] public bool DestroyOnStart = true;
+
+
+    private void Start()
+    {
+        if (DestroyOnStart) Destroy(this.GetComponent<WorldHorizontalLayout>());
+    }
 
     private void Update()
     {

@@ -93,44 +93,66 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             ""id"": ""335adcb7-8203-4833-8374-d7fa114b4021"",
             ""actions"": [
                 {
-                    ""name"": ""LMB"",
+                    ""name"": ""GoRight"",
                     ""type"": ""Button"",
-                    ""id"": ""b2448a64-3997-4f14-a649-e9cc388c9cb3"",
+                    ""id"": ""d354d040-a05e-4875-bae2-9a5ccb0798c8"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Pointer"",
-                    ""type"": ""Value"",
-                    ""id"": ""9fd13aaa-62d4-4230-a316-6ab080b22d5f"",
-                    ""expectedControlType"": ""Vector2"",
+                    ""name"": ""GoLeft"",
+                    ""type"": ""Button"",
+                    ""id"": ""a3f84c19-1bc2-423b-996a-7cddacbd13c5"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
-                    ""initialStateCheck"": true
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
                 {
                     ""name"": """",
-                    ""id"": ""9d51239e-ae95-48bd-ba66-53a9fa0c7b67"",
-                    ""path"": ""<Mouse>/leftButton"",
+                    ""id"": ""6e3869d4-9ad9-4d3c-a3c2-c6c78963a96b"",
+                    ""path"": ""<Keyboard>/d"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";Keyboard&Mouse"",
-                    ""action"": ""LMB"",
+                    ""groups"": """",
+                    ""action"": ""GoRight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
-                    ""id"": ""f4acdefc-8b3e-45e3-bfd1-b061665a3499"",
-                    ""path"": ""<Mouse>/position"",
+                    ""id"": ""496d0599-c41a-45fc-a1e7-1d4962b5f827"",
+                    ""path"": ""<Keyboard>/rightArrow"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";Keyboard&Mouse"",
-                    ""action"": ""Pointer"",
+                    ""groups"": """",
+                    ""action"": ""GoRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""cd3990fc-9772-40c3-a922-b10d0d74d1e7"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""GoLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""87cbfa0d-f7cf-4873-a4a8-3ebfc2141664"",
+                    ""path"": ""<Keyboard>/leftArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""GoLeft"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -718,8 +740,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
 }");
         // Player
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
-        m_Player_LMB = m_Player.FindAction("LMB", throwIfNotFound: true);
-        m_Player_Pointer = m_Player.FindAction("Pointer", throwIfNotFound: true);
+        m_Player_GoRight = m_Player.FindAction("GoRight", throwIfNotFound: true);
+        m_Player_GoLeft = m_Player.FindAction("GoLeft", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -813,8 +835,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     // Player
     private readonly InputActionMap m_Player;
     private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
-    private readonly InputAction m_Player_LMB;
-    private readonly InputAction m_Player_Pointer;
+    private readonly InputAction m_Player_GoRight;
+    private readonly InputAction m_Player_GoLeft;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -827,13 +849,13 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public PlayerActions(@InputSystem_Actions wrapper) { m_Wrapper = wrapper; }
         /// <summary>
-        /// Provides access to the underlying input action "Player/LMB".
+        /// Provides access to the underlying input action "Player/GoRight".
         /// </summary>
-        public InputAction @LMB => m_Wrapper.m_Player_LMB;
+        public InputAction @GoRight => m_Wrapper.m_Player_GoRight;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Pointer".
+        /// Provides access to the underlying input action "Player/GoLeft".
         /// </summary>
-        public InputAction @Pointer => m_Wrapper.m_Player_Pointer;
+        public InputAction @GoLeft => m_Wrapper.m_Player_GoLeft;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -860,12 +882,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_PlayerActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_PlayerActionsCallbackInterfaces.Add(instance);
-            @LMB.started += instance.OnLMB;
-            @LMB.performed += instance.OnLMB;
-            @LMB.canceled += instance.OnLMB;
-            @Pointer.started += instance.OnPointer;
-            @Pointer.performed += instance.OnPointer;
-            @Pointer.canceled += instance.OnPointer;
+            @GoRight.started += instance.OnGoRight;
+            @GoRight.performed += instance.OnGoRight;
+            @GoRight.canceled += instance.OnGoRight;
+            @GoLeft.started += instance.OnGoLeft;
+            @GoLeft.performed += instance.OnGoLeft;
+            @GoLeft.canceled += instance.OnGoLeft;
         }
 
         /// <summary>
@@ -877,12 +899,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="PlayerActions" />
         private void UnregisterCallbacks(IPlayerActions instance)
         {
-            @LMB.started -= instance.OnLMB;
-            @LMB.performed -= instance.OnLMB;
-            @LMB.canceled -= instance.OnLMB;
-            @Pointer.started -= instance.OnPointer;
-            @Pointer.performed -= instance.OnPointer;
-            @Pointer.canceled -= instance.OnPointer;
+            @GoRight.started -= instance.OnGoRight;
+            @GoRight.performed -= instance.OnGoRight;
+            @GoRight.canceled -= instance.OnGoRight;
+            @GoLeft.started -= instance.OnGoLeft;
+            @GoLeft.performed -= instance.OnGoLeft;
+            @GoLeft.canceled -= instance.OnGoLeft;
         }
 
         /// <summary>
@@ -1184,19 +1206,19 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     public interface IPlayerActions
     {
         /// <summary>
-        /// Method invoked when associated input action "LMB" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "GoRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnLMB(InputAction.CallbackContext context);
+        void OnGoRight(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Pointer" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "GoLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnPointer(InputAction.CallbackContext context);
+        void OnGoLeft(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
