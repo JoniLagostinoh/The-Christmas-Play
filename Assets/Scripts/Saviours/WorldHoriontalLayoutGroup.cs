@@ -36,7 +36,7 @@ public class WorldHorizontalLayout : MonoBehaviour
 
         for (int i = 0; i < childCount; i++)
         {
-            Transform child = transform.GetChild(i);
+            UnityEngine.Transform child = transform.GetChild(i);
             if (!child.gameObject.activeSelf) continue;
 
             Vector3 pos = child.localPosition;

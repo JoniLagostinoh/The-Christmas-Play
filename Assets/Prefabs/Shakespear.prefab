@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 724841034467483116}
   - component: {fileID: 567582510727053372}
-  - component: {fileID: 4600701059107578838}
   - component: {fileID: 813656087850134794}
   - component: {fileID: 2239738447976111667}
   m_Layer: 0
@@ -94,52 +93,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &4600701059107578838
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5943029042933619339}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 2, y: 1.5}
-  m_EdgeRadius: 0
 --- !u!50 &813656087850134794
 Rigidbody2D:
   serializedVersion: 5
@@ -179,29 +132,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 706b43fe1f0356b4db79f0184c098d56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseActor
-  mode: 0
-  dragAction: {fileID: 0}
-  pointerAction: {fileID: 0}
-  moveAction: {fileID: 0}
-  requireHitOnPress: 1
-  hitMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  dragCamera: {fileID: 0}
-  followSharpness: 25
-  axisSpeed: 8
-  targetFps: 60
-  useUnscaledTime: 1
-  syncWithPhysics: 1
-  throwOnRelease: 1
-  throwMultiplier: 1
-  onDragStarted:
-    m_PersistentCalls:
-      m_Calls: []
-  onDragEnded:
-    m_PersistentCalls:
-      m_Calls: []
-  debugLogs: 0
   Role: 0
   Face: {fileID: 0}
   Body: {fileID: 0}

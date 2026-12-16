@@ -1,4 +1,6 @@
 using System;
+using Unity.VisualScripting;
+using UnityEditor.PackageManager;
 using UnityEngine;
 
 public class ActorPlace : MonoBehaviour
@@ -22,27 +24,15 @@ public class ActorPlace : MonoBehaviour
 
     private void Start()
     {
-        if (positionRole == PositionRole.None) Console.WriteLine("WARNING: " + this.name + " has no Role atributed, yet is on Stage");
-    }
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.gameObject.TryGetComponent<BaseActor>(out BaseActor actorInRange))
+      
+        if (positionRole == PositionRole.None)
         {
-            var actorRB = actorInRange.GetComponent<Rigidbody2D>();
-            actorRB.linearVelocity = Vector3.zero;
-
-            actorInRange.gameObject.transform.position = this.transform.position; //These need to share the same Pivot Point, can be changed if needed
-        } else
+            Warning.Error("WARNING: " + this.name + " has no Role atributed, yet is on Stage"); 
+        } else if (true)
         {
-            Console.WriteLine("Not an Actor");
-            print("Nit an Actor");
-           
+            print("Fine");
         }
-
-
-
+       
     }
-
-
 }

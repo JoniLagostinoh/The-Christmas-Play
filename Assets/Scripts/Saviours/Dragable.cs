@@ -217,7 +217,7 @@ public class Draggable : MonoBehaviour
             else if (moveAction != null)
             {
                 Vector2 axis = moveAction.action.ReadValue<Vector2>();
-                Transform ct = dragCamera.transform;
+                UnityEngine.Transform ct = dragCamera.transform;
                 target += (ct.right * axis.x + ct.up * axis.y) * (axisSpeed * step);
             }
 
