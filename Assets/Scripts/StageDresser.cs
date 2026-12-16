@@ -14,20 +14,15 @@ public class StageDresser : MonoBehaviour
     };
 
 
-
-
-    
-
-
     [SerializeField] private GameObject actorPlacePrefab;
 
 
-  
+    public List<GameObject> placesInScene = new();
 
-    
-    public List<GameObject> placesInScene;
-
-
+    public int ActorsRequired(Difficulty levelDiff)
+    {
+        return (int)levelDiff + 1; //happens to work, because Easy needs 2, medium need 3, etc...
+    }
 
     public void DressStage(Difficulty levelDiff, Transform[] places)
     {

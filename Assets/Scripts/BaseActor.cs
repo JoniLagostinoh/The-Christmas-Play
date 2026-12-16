@@ -1,57 +1,36 @@
-using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class BaseActor : MonoBehaviour
 {
-  
-    public enum ActorRole
-    {
-        None,
-        Santa,
-        Rudolph,
-        Elf,
-        CoolElf,
-    }
-
-
-    [SerializeField] private ActorRole Role;
-    Vector3 restPosition;
+    [SerializeField] private ActorRole role;
 
     [Header("Body Stuff")]
+    [SerializeField] private Sprite face;
+    [SerializeField] private Sprite body;
 
-    [SerializeField] Sprite Face;
-    [SerializeField] Sprite Body;
+    private Vector3 restPosition;
+    public ActorRole Role => role;
 
 
-    
-
-
-    void Awake()
+    private void Awake()
     {
         restPosition = transform.position;
     }
 
     private void Start()
     {
-     //   transform.parent = null;
-        transform.position = restPosition;
+        if (role == ActorRole.None)
+            Warning.Error($"WARNING: " + this.name + " has no Role assigned, yet is Backstage");
+    }
 
-
-        if (Role == ActorRole.None) Warning.Error("WARNING: " + this.name + " has no Role atributed, yet is on BackstageStage");
-
+    public void MoveTo(Vector3 position)
+    {
+        transform.position = position;
     }
 
     public void ReturnToRestPosition()
     {
-        this.transform.position = restPosition;
+        transform.position = restPosition;
     }
-
-
-
-    void ActorSelected()
-    {
-
-    }
-
 }

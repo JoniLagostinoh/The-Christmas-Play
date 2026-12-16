@@ -1,4 +1,5 @@
 using System;
+using System.Data;
 using Unity.VisualScripting;
 using UnityEditor.PackageManager;
 using UnityEngine;
@@ -7,32 +8,25 @@ public class ActorPlace : MonoBehaviour
 {
 
 
-    enum PositionRole
+   
+
+
+    public ActorRole positionRole;
+    public BaseActor OccupantActor;
+
+
+
+
+
+    public void Init(ActorRole role)
     {
-        None,
-        Santa,
-        Rudolph,
-        Elf,
-        CoolElf,
-    };
+        positionRole = role;
+        if (role == ActorRole.None)
+            Warning.Error($"WARNING: " + this.name + " has no Role assigned, yet is on stage");
+    }
 
-
-    [SerializeField] private PositionRole positionRole;
-
-
-
-
-    private void Start()
+    public void Place(BaseActor actor)
     {
 
-      
-        if (positionRole == PositionRole.None)
-        {
-            Warning.Error("WARNING: " + this.name + " has no Role atributed, yet is on Stage"); 
-        } else if (true)
-        {
-            print("Fine");
-        }
-       
     }
 }
