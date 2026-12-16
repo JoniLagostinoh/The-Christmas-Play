@@ -1,3 +1,7 @@
+using NUnit.Framework;
+using System;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,22 +10,48 @@ public class ActorSelection : MonoBehaviour
     [SerializeField] private GameObject actorParent;
     [SerializeField] private InputActionReference goRight;
     [SerializeField] private InputActionReference goLeft;
+    [SerializeField] private InputActionReference selectButton;
 
     private int currentSelectedActor = 0;
 
-    // Whatever you're doing with the selected actor (enable a highlight, set a target, etc.)
-    public Transform CurrentActor => actorParent.transform.GetChild(currentSelectedActor);
+   
+    public List<GameObject> selectedActors = new List<GameObject>();
+
+
+
+
+    
+    public GameObject CurrentActor => actorParent.transform.GetChild(currentSelectedActor).gameObject;
+
 
     private void OnEnable()
     {
         goRight.action.started += SelectRight;
         goLeft.action.started += SelectLeft;
+        selectButton.action.started += ChangeActorState;
+    }
+
+    private void ChangeActorState(InputAction.CallbackContext context)
+    {
+       if (!selectedActors.Contains(CurrentActor))
+        {
+            
+            selectedActors.Add(CurrentActor);
+            print("Actor added: " + CurrentActor.name );
+        } else
+        {
+            selectedActors.Remove(CurrentActor);
+            print("Actor Removed: " + CurrentActor.name);
+
+
+        }
     }
 
     private void OnDisable()
     {
         goRight.action.started -= SelectRight;
         goLeft.action.started -= SelectLeft;
+        selectButton.action.started -= ChangeActorState;
     }
 
     private void Start()
@@ -50,7 +80,6 @@ public class ActorSelection : MonoBehaviour
         Transform selected = actorParent.transform.GetChild(currentSelectedActor);
         print($"Selected: {currentSelectedActor} -> {selected.name}");
 
-        // TODO: do something useful with `selected`, e.g. highlight it
-        // selected.GetComponent<...>().Enable();
+        
     }
 }

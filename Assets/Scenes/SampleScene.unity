@@ -428,6 +428,8 @@ MonoBehaviour:
   actorParent: {fileID: 1641681721}
   goRight: {fileID: -6817086507265550152, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   goLeft: {fileID: -187160042228794186, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  selectButton: {fileID: -8765887621580803353, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  selectedActors: []
 --- !u!4 &501553372
 Transform:
   m_ObjectHideFlags: 0
@@ -821,6 +823,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &720205737
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 720205738}
+  m_Layer: 0
+  m_Name: Stage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &720205738
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 720205737}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.95085, y: -0.14114, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1018696669
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -966,6 +999,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldHorizontalLayout
   spacing: 2.25
   centerAlign: 0
+  DestroyOnStart: 1
 --- !u!224 &1641681723
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1157,3 +1191,4 @@ SceneRoots:
   - {fileID: 658701554}
   - {fileID: 1641681723}
   - {fileID: 501553372}
+  - {fileID: 720205738}
