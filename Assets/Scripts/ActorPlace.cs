@@ -8,14 +8,26 @@ public class ActorPlace : MonoBehaviour
 {
 
 
-   
+
 
 
     public ActorRole positionRole;
     public BaseActor OccupantActor;
+    
+    
+    public bool IsCorrect()
+    {
+        if (OccupantActor != null && OccupantActor.Role == positionRole)
+        {
+            return true;
+        } else
+        {
+            return false;
+        }
+    }
 
 
-
+         
 
 
     public void Init(ActorRole role)

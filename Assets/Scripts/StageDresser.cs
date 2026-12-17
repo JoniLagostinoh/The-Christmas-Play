@@ -14,41 +14,55 @@ public class StageDresser : MonoBehaviour
     };
 
 
-    [SerializeField] private GameObject actorPlacePrefab;
+    [SerializeField] private ActorPlace actorPlacePrefab;
 
 
-    public List<GameObject> placesInScene = new();
+    public const int placesPerScene = 2;
 
-    public int ActorsRequired(Difficulty levelDiff)
+    public List<ActorPlace> placesInScene = new();
+
+
+
+    public bool DressStage(ScenePrompt prompt, Transform[] spots)
     {
-        return (int)levelDiff + 1; //happens to work, because Easy needs 2, medium need 3, etc...
-    }
-
-    public void DressStage(Difficulty levelDiff, Transform[] places)
-    {
-
-        if (DifficultyCheck(levelDiff, places))
+        if (spots.Length != placesPerScene)
         {
-            for (int i = 0; i < places.Length; i++)
-            {
-               placesInScene[i] = Instantiate(actorPlacePrefab, places[i].transform);
-            }
-        }  
-    }
-
-
-    public void UndressStage(Transform[] places)
-    {
-        for (int i = 0;i < placesInScene.Count;i++)
-        {
-            Destroy(placesInScene[i]);
+            Debug.LogError($"Stage needs exactly {placesPerScene} spots (got {spots.Length})", this);
+            return false;
         }
-        print("Stage Ready for next scene!");
+
+        UndressStage();
+
+
+
+
+        // Randomize which spot gets which role so position never gives the answer away.
+        var roles = new[] { prompt.roleA, prompt.roleB };
+        if (Random.value < 0.5f) (roles[0], roles[1]) = (roles[1], roles[0]); //Swap Roles 50% of the time
+
+        for (int i = 0; i < placesPerScene; i++)
+        {
+            var place = Instantiate(actorPlacePrefab, spots[i]);
+            place.Init(roles[i]);
+            placesInScene.Add(place);
+        }
+        return true;
     }
 
+    public void UndressStage()
+    {
+        foreach (var places in placesInScene)
+            if (places != null)
+            {
+                Destroy(places.gameObject);
+            }
+        placesInScene.Clear();
+    }
+}
 
 
-    bool DifficultyCheck(Difficulty declaredDiff, Transform[] declaredPlaces)
+
+bool DifficultyCheck(Difficulty declaredDiff, Transform[] declaredPlaces)
     {
         if (declaredDiff == Difficulty.Easy && declaredPlaces.Length != 1)
         {

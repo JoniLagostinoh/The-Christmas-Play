@@ -6,4 +6,6 @@ using UnityEngine;
         Rudolph,
         Elf,
         CoolElf,
+
+        Extra,
     };

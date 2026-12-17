@@ -26,6 +26,11 @@ public class ActorSelection : MonoBehaviour
 
     private void OnEnable()
     {
+        goRight.action.Enable();
+        goLeft.action.Enable();
+        selectButton.action.Enable();
+
+
         goRight.action.started += SelectRight;
         goLeft.action.started += SelectLeft;
         selectButton.action.started += ChangeActorState;
