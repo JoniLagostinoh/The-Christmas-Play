@@ -7,13 +7,7 @@ using static AudienceScore;
 
 public class GameManager : MonoBehaviour
 {
-    private static readonly ActorRole[] PlayableRoles =
-    {
-        ActorRole.Santa,
-        ActorRole.Rudolph,
-        ActorRole.Elf,
-        ActorRole.CoolElf 
-    };
+    private static List<ActorRole> PlayableRoles;
 
     [Header("Setup")]
     [SerializeField] private Difficulty difficulty;
@@ -28,7 +22,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform[] stageSpots;   // exactly 2
     [SerializeField] private List<ScenePrompt> prompts;
 
-    // Hook your UI to these
+    // Use later for UI
     public event Action<int, int, ScenePrompt> RoundStarted;   // chapter, total, prompt
     public event Action<AudienceReaction> ReactionShown;
     public event Action<double, int> GameEnded;                // score, max possible
@@ -38,13 +32,19 @@ public class GameManager : MonoBehaviour
 
     private ScenePrompt current, last;
 
-    private void Start() => StartGame();
+
+
+    private void Start()
+    {
+        StartGame();
+    }
+
 
     public void StartGame()
     {
         if (prompts.Count == 0)
         {
-            Debug.LogError("GameManager has no prompts assigned", this);
+            Debug.LogError("GameManager has no prompts assigned");
             return;
         }
 
@@ -64,7 +64,7 @@ public class GameManager : MonoBehaviour
         current = options[UnityEngine.Random.Range(0, options.Count)];
         last = current;
 
-        selection.BeginSelection(StageDresser.PlacesPerScene);
+        selection.BeginSelection(StageDresser.placesPerScene);
         selection.enabled = true;
         RoundStarted?.Invoke(Chapter, playChapters, current);
     }
@@ -98,8 +98,8 @@ public class GameManager : MonoBehaviour
     private void EndGame()
     {
         selection.enabled = false;
-        int maxScore = playChapters * StageDresser.PlacesPerScene;
-        Debug.Log($"Game over! Score {audience.Score}/{maxScore}");
-        GameEnded?.Invoke(audience.Score, maxScore);
+        int maxScore = playChapters * StageDresser.placesPerScene;
+        Debug.Log($"Final Score: " + audience.score/maxScore );
+        GameEnded?.Invoke(audience.score, maxScore);
     }
 }

@@ -1,90 +1,74 @@
-using NUnit.Framework;
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class ActorSelection : MonoBehaviour
 {
-    [SerializeField] private GameObject actorParent;
-    [SerializeField] private InputActionReference goRight;
-    [SerializeField] private InputActionReference goLeft;
-    [SerializeField] private InputActionReference selectButton;
+    [SerializeField] private InputActionReference goRight, goLeft, selectButton;
 
-    private int currentSelectedActor = 0;
+    private IReadOnlyList<BaseActor> actors = Array.Empty<BaseActor>();
+    private int current;
+    private int maxSelectable = StageDresser.placesPerScene;
 
-   
-    public List<GameObject> selectedActors = new List<GameObject>();
+    public readonly List<BaseActor> selectedActors = new();
+    public event Action<int> CursorMoved;                  // highlight UI
+    public event Action<BaseActor, bool> SelectionChanged; // tick/cross UI + Confirm button
 
+    public bool IsFull => selectedActors.Count >= maxSelectable;
+    public BaseActor Current => actors.Count == 0 ? null : actors[current];
 
+    public void SetActors(IReadOnlyList<BaseActor> cast)
+    {
+        actors = cast;
+        current = 0;
+    }
 
-
-    
-    public GameObject CurrentActor => actorParent.transform.GetChild(currentSelectedActor).gameObject;
-
+    public void BeginSelection(int limit)
+    {
+        maxSelectable = limit;
+        foreach (var a in selectedActors) SelectionChanged?.Invoke(a, false);
+        selectedActors.Clear();
+        current = 0;
+        CursorMoved?.Invoke(current);
+    }
 
     private void OnEnable()
     {
-        goRight.action.Enable();
-        goLeft.action.Enable();
-        selectButton.action.Enable();
-
-
-        goRight.action.started += SelectRight;
-        goLeft.action.started += SelectLeft;
-        selectButton.action.started += ChangeActorState;
-    }
-
-    private void ChangeActorState(InputAction.CallbackContext context)
-    {
-       if (!selectedActors.Contains(CurrentActor))
-        {
-            
-            selectedActors.Add(CurrentActor);
-            print("Actor added: " + CurrentActor.name );
-        } else
-        {
-            selectedActors.Remove(CurrentActor);
-            print("Actor Removed: " + CurrentActor.name);
-
-
-        }
+        goRight.action.Enable(); goLeft.action.Enable(); selectButton.action.Enable();
+        goRight.action.started += OnRight;
+        goLeft.action.started += OnLeft;
+        selectButton.action.started += OnSelect;
     }
 
     private void OnDisable()
     {
-        goRight.action.started -= SelectRight;
-        goLeft.action.started -= SelectLeft;
-        selectButton.action.started -= ChangeActorState;
+        goRight.action.started -= OnRight;
+        goLeft.action.started -= OnLeft;
+        selectButton.action.started -= OnSelect;
     }
 
-    private void Start()
+    private void OnRight(InputAction.CallbackContext action) => Move(1);
+    private void OnLeft(InputAction.CallbackContext action) => Move(-1);
+
+    private void Move(int step)
     {
-        int count = actorParent.transform.childCount;
-        for (int i = 0; i < count; i++)
+        if (actors.Count == 0) return;
+        current = (current + step + actors.Count) % actors.Count;
+        CursorMoved?.Invoke(current);
+    }
+
+    private void OnSelect(InputAction.CallbackContext _)
+    {
+        var actor = Current;
+        if (actor == null) return;
+
+        if (selectedActors.Remove(actor))
+            SelectionChanged?.Invoke(actor, false);
+        else if (!IsFull)
         {
-            print($"Child {i}: {actorParent.transform.GetChild(i).name}");
+            selectedActors.Add(actor);
+            SelectionChanged?.Invoke(actor, true);
         }
-
-        if (count > 0)
-            currentSelectedActor = 0;
-    }
-
-    private void SelectLeft(InputAction.CallbackContext obj) => SelectNextActor(-1);
-    private void SelectRight(InputAction.CallbackContext obj) => SelectNextActor(1);
-
-    private void SelectNextActor(int step)
-    {
-        int count = actorParent.transform.childCount;
-        if (count == 0) return;
-
-        // Wrap-around using modulo so we never go out of bounds.
-        currentSelectedActor = (currentSelectedActor + step + count) % count;
-
-        Transform selected = actorParent.transform.GetChild(currentSelectedActor);
-        print($"Selected: {currentSelectedActor} -> {selected.name}");
-
-        
     }
 }

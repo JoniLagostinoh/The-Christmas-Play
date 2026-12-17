@@ -14,7 +14,7 @@ public class AudienceScore : MonoBehaviour
 
     }
 
-    double score = 0;
+    public double score = 0;
 
     public double GetAudienceScore()
     {
