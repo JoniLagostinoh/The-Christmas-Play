@@ -58,7 +58,7 @@ public class StageDresser : MonoBehaviour
             }
         placesInScene.Clear();
     }
-}
+
 
 
 

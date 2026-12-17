@@ -82,7 +82,7 @@ public class ActorSelection : MonoBehaviour
         // Wrap-around using modulo so we never go out of bounds.
         currentSelectedActor = (currentSelectedActor + step + count) % count;
 
-        UnityEngine.Transform selected = actorParent.transform.GetChild(currentSelectedActor);
+        Transform selected = actorParent.transform.GetChild(currentSelectedActor);
         print($"Selected: {currentSelectedActor} -> {selected.name}");
 
         
