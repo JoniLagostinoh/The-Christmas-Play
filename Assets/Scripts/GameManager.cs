@@ -7,12 +7,14 @@ using static AudienceScore;
 
 public class GameManager : MonoBehaviour
 {
-    private static List<ActorRole> PlayableRoles;
+    [SerializeField] private  List<ActorRole> PlayableRoles;
 
     [Header("Setup")]
     [SerializeField] private Difficulty difficulty;
     [SerializeField, Min(1)] private int playChapters = 5;   // scenes before the game ends
     [SerializeField, Min(0f)] private float reactionTime = 2f;
+    [SerializeField, Min(1f)] private float promptDuration = 15f;
+
 
     [Header("References")]
     [SerializeField] private Cast cast;
@@ -21,6 +23,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AudienceScore audience;
     [SerializeField] private Transform[] stageSpots;   // exactly 2
     [SerializeField] private List<ScenePrompt> prompts;
+   
 
     // Use later for UI
     public event Action<int, int, ScenePrompt> RoundStarted;   // chapter, total, prompt
@@ -55,6 +58,14 @@ public class GameManager : MonoBehaviour
         NextRound();
     }
 
+    IEnumerator WaitforPromptOnScreen(float duration)
+    {
+            yield return new WaitForSeconds(duration);
+        print("Time's Up!");
+        OnConfirm();
+    }
+
+
     private void NextRound()
     {
         Chapter++;
@@ -66,6 +77,7 @@ public class GameManager : MonoBehaviour
 
         selection.BeginSelection(StageDresser.placesPerScene);
         selection.enabled = true;
+        StartCoroutine(WaitforPromptOnScreen(promptDuration));
         RoundStarted?.Invoke(Chapter, playChapters, current);
     }
 

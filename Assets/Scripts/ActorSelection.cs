@@ -12,7 +12,7 @@ public class ActorSelection : MonoBehaviour
     private int maxSelectable = StageDresser.placesPerScene;
 
     public readonly List<BaseActor> selectedActors = new();
-    public event Action<int> CursorMoved;                  // highlight UI
+   
     public event Action<BaseActor, bool> SelectionChanged; // tick/cross UI + Confirm button
 
     public bool IsFull => selectedActors.Count >= maxSelectable;
@@ -30,7 +30,6 @@ public class ActorSelection : MonoBehaviour
         foreach (var a in selectedActors) SelectionChanged?.Invoke(a, false);
         selectedActors.Clear();
         current = 0;
-        CursorMoved?.Invoke(current);
     }
 
     private void OnEnable()
@@ -55,7 +54,7 @@ public class ActorSelection : MonoBehaviour
     {
         if (actors.Count == 0) return;
         current = (current + step + actors.Count) % actors.Count;
-        CursorMoved?.Invoke(current);
+        print("");
     }
 
     private void OnSelect(InputAction.CallbackContext _)
