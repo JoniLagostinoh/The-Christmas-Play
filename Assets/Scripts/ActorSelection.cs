@@ -54,7 +54,7 @@ public class ActorSelection : MonoBehaviour
     {
         if (actors.Count == 0) return;
         current = (current + step + actors.Count) % actors.Count;
-        print("");
+        Debug.LogWarning("Selected:" + actors[current].name);
     }
 
     private void OnSelect(InputAction.CallbackContext _)

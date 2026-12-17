@@ -211,7 +211,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   PlayableRoles: 01000000020000000300000004000000
-  difficulty: 2
+  difficulty: 3
   playChapters: 6
   reactionTime: 5
   promptDuration: 10
@@ -914,11 +914,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 567582510727053372, guid: 5be667466e963e243819277b1061ca8f, type: 3}
       propertyPath: m_Color.b
-      value: 0.24291156
+      value: 0.20784315
       objectReference: {fileID: 0}
     - target: {fileID: 567582510727053372, guid: 5be667466e963e243819277b1061ca8f, type: 3}
       propertyPath: m_Color.g
-      value: 0.20784312
+      value: 0.8313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 567582510727053372, guid: 5be667466e963e243819277b1061ca8f, type: 3}
+      propertyPath: m_Color.r
+      value: 0.9960785
       objectReference: {fileID: 0}
     - target: {fileID: 724841034467483116, guid: 5be667466e963e243819277b1061ca8f, type: 3}
       propertyPath: m_LocalPosition.x
