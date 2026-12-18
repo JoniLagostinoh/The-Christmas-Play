@@ -41,6 +41,7 @@ public class Cast : MonoBehaviour
         {
             bool inCast = i < count;
             actors[i].gameObject.SetActive(inCast);
+            actors[i].transform.SetSiblingIndex(i);
             if (!inCast) continue;
 
             actors[i].AssignRole(deck[i]);

@@ -8,7 +8,7 @@ public class WorldHorizontalLayout : MonoBehaviour
     [SerializeField] public bool DestroyOnStart = true;
 
 
-    private void Start()
+    private void Awake()
     {
         if (DestroyOnStart) Destroy(this.GetComponent<WorldHorizontalLayout>());
     }

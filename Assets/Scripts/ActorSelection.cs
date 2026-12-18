@@ -11,11 +11,11 @@ public class ActorSelection : MonoBehaviour
     private int current;
     private int maxSelectable = StageDresser.placesPerScene;
 
-    public readonly List<BaseActor> selectedActors = new();
+    [SerializeField] public List<BaseActor> selectedActors = new();
    
     public event Action<BaseActor, bool> SelectionChanged; // tick/cross UI + Confirm button
 
-    public bool IsFull => selectedActors.Count >= maxSelectable;
+     public bool IsFull => selectedActors.Count >= maxSelectable;
     public BaseActor Current => actors.Count == 0 ? null : actors[current];
 
     public void SetActors(IReadOnlyList<BaseActor> cast)
@@ -57,13 +57,16 @@ public class ActorSelection : MonoBehaviour
         Debug.LogWarning("Selected:" + actors[current].name);
     }
 
-    private void OnSelect(InputAction.CallbackContext _)
+    private void OnSelect(InputAction.CallbackContext action)
     {
+        print("Button is alive");
         var actor = Current;
         if (actor == null) return;
 
-        if (selectedActors.Remove(actor))
+        if (selectedActors.Remove(actor)) 
+        {
             SelectionChanged?.Invoke(actor, false);
+        }
         else if (!IsFull)
         {
             selectedActors.Add(actor);
