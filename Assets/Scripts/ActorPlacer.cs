@@ -19,6 +19,7 @@ public static class ActorPlacer
                 place.Place(match);
                 pool.Remove(match);
                 correct++;
+                
             }
             else open.Add(place);
         }

@@ -215,6 +215,10 @@ MonoBehaviour:
   playChapters: 6
   reactionTime: 5
   promptDuration: 10
+  easyDiffChapterCount: 8
+  mediumDiffChapterCount: 15
+  hardDiffChapterCount: 20
+  masterDiffChapterCount: 30
   cast: {fileID: 1641681724}
   selection: {fileID: 501553371}
   dresser: {fileID: 1724892768}
@@ -224,6 +228,7 @@ MonoBehaviour:
   - {fileID: 60055221}
   prompts:
   - {fileID: 11400000, guid: be66479c4a61c03409cf50d6cd825378, type: 2}
+  totalScore: 0
 --- !u!4 &124576852
 Transform:
   m_ObjectHideFlags: 0
@@ -381,41 +386,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 724841034467483116, guid: 5be667466e963e243819277b1061ca8f, type: 3}
   m_PrefabInstance: {fileID: 1025217431}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &257403388
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 257403389}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &257403389
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 257403388}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -7.72, y: -0.04}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &288229004 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 724841034467483116, guid: 5be667466e963e243819277b1061ca8f, type: 3}
@@ -1578,4 +1548,3 @@ SceneRoots:
   - {fileID: 1724892769}
   - {fileID: 124576852}
   - {fileID: 1356717259}
-  - {fileID: 257403389}

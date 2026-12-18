@@ -5,7 +5,7 @@ using UnityEngine;
         Santa,
         Rudolph,
         Elf,
-        CoolElf,
+        MrsClaus,
 
         Extra,
     };

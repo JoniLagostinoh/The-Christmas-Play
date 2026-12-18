@@ -59,7 +59,7 @@ public class ActorSelection : MonoBehaviour
 
     private void OnSelect(InputAction.CallbackContext action)
     {
-        print("Button is alive");
+        
         var actor = Current;
         if (actor == null) return;
 

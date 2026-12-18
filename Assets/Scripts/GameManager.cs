@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 using static AudienceScore;
 
 public class GameManager : MonoBehaviour
@@ -14,6 +15,12 @@ public class GameManager : MonoBehaviour
     [SerializeField, Min(1)] private int playChapters = 5;   // scenes before the game ends
     [SerializeField, Min(0f)] private float reactionTime = 2f;
     [SerializeField, Min(1f)] private float promptDuration = 15f;
+    [Space]
+    [SerializeField, Min(1f)] private int easyDiffChapterCount = 8;
+    [SerializeField, Min(1f)] private int mediumDiffChapterCount = 15;
+    [SerializeField, Min(1f)] private int hardDiffChapterCount = 20;
+    [SerializeField, Min(1f)] private int masterDiffChapterCount = 30; //Halucinating difficulties rn, Reference to number of rounds in the Jam Quiz
+    [SerializeField] public List<string> foundActors;
 
 
     [Header("References")]
@@ -35,10 +42,12 @@ public class GameManager : MonoBehaviour
 
     private ScenePrompt current, last;
 
+    [SerializeField] public static double totalScore = 0f;
 
 
     private void Start()
     {
+        totalScore = 0f;
         StartGame();
     }
 
@@ -54,8 +63,29 @@ public class GameManager : MonoBehaviour
         audience.ResetScore();
         Chapter = 0;
         cast.Assemble(difficulty, PlayableRoles);
+        UpdateChapterNumber(difficulty);
         selection.SetActors(cast.Active);
         NextRound();
+    }
+
+    private void UpdateChapterNumber(Difficulty difficulty)
+    { //See? I can do Switch satements rather than Walls of Ifs
+        switch (difficulty)
+        {
+            case Difficulty.Easy:
+                playChapters = easyDiffChapterCount;
+                break;
+            case Difficulty.Medium:
+                playChapters = mediumDiffChapterCount;
+                break;
+            case Difficulty.Hard:
+                playChapters = hardDiffChapterCount;
+                break;
+            case Difficulty.Master:
+                playChapters = masterDiffChapterCount;
+                break;
+        }
+            
     }
 
     IEnumerator WaitforPromptOnScreen(float duration)
@@ -96,6 +126,9 @@ public class GameManager : MonoBehaviour
 
         var reaction = audience.Judge(correct, dresser.placesInScene.Count);
         audience.ApplyBuff(correct);
+        print(reaction);
+        AttributeScore(reaction);
+
         ReactionShown?.Invoke(reaction);
 
         yield return new WaitForSeconds(reactionTime);
@@ -105,6 +138,27 @@ public class GameManager : MonoBehaviour
 
         if (Chapter >= playChapters) EndGame();
         else NextRound();
+    }
+
+
+    void AttributeScore(AudienceReaction audienceReaction)
+    {
+        int addedScore = 0;
+        switch (audienceReaction)
+        {
+            case AudienceReaction.Smile:
+                addedScore = 3;
+                break;
+            case AudienceReaction.Meh:
+                addedScore = 2;
+                break;
+            case AudienceReaction.Fown:
+                addedScore = 1;
+                break;
+        }
+
+
+        totalScore += addedScore;
     }
 
     private void EndGame()
