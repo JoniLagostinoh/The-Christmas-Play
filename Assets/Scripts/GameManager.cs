@@ -20,8 +20,7 @@ public class GameManager : MonoBehaviour
     [SerializeField, Min(1f)] private int mediumDiffChapterCount = 15;
     [SerializeField, Min(1f)] private int hardDiffChapterCount = 20;
     [SerializeField, Min(1f)] private int masterDiffChapterCount = 30; //Halucinating difficulties rn, Reference to number of rounds in the Jam Quiz
-    [SerializeField] public List<string> foundActors;
-
+    [SerializeField] private int basePointValue = 2;
 
     [Header("References")]
     [SerializeField] private Cast cast;
@@ -30,7 +29,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AudienceScore audience;
     [SerializeField] private Transform[] stageSpots;   // exactly 2
     [SerializeField] private List<ScenePrompt> prompts;
-   
+
+    [Header("Data Vizualization")]
+    [SerializeField] public double totalScore = 0f;
+    [SerializeField] public List<string> foundActors;
+    [SerializeField] private int consecutiveWins = 0;
+    [SerializeField] private int consecutiveLoses = 0;
 
     // Use later for UI
     public event Action<int, int, ScenePrompt> RoundStarted;   // chapter, total, prompt
@@ -42,12 +46,16 @@ public class GameManager : MonoBehaviour
 
     private ScenePrompt current, last;
 
-    [SerializeField] public static double totalScore = 0f;
+    
 
 
     private void Start()
     {
         totalScore = 0f;
+        consecutiveLoses = 0;
+        consecutiveWins = 0;
+
+
         StartGame();
     }
 
@@ -111,10 +119,10 @@ public class GameManager : MonoBehaviour
         RoundStarted?.Invoke(Chapter, playChapters, current);
     }
 
-    // Hook this to the Confirm button (enable it when selection.IsFull)
+    // Activated when the Time runs out
     public void OnConfirm()
     {
-        if (!selection.IsFull) return;
+       // if (!selection.IsFull) return;
         selection.enabled = false;
         StartCoroutine(RunScene());
     }
@@ -127,7 +135,7 @@ public class GameManager : MonoBehaviour
         var reaction = audience.Judge(correct, dresser.placesInScene.Count);
         audience.ApplyBuff(correct);
         print(reaction);
-        AttributeScore(reaction);
+        AttributeScore(reaction, correct);
 
         ReactionShown?.Invoke(reaction);
 
@@ -141,19 +149,21 @@ public class GameManager : MonoBehaviour
     }
 
 
-    void AttributeScore(AudienceReaction audienceReaction)
+    void AttributeScore(AudienceReaction audienceReaction, int correctAmmountOfActorsGuessed)
     {
+        int correctMultiplier = 9; //value derived from the Sequence (0->9, 1->18, 2->27)
         int addedScore = 0;
         switch (audienceReaction)
         {
             case AudienceReaction.Smile:
-                addedScore = 3;
+
+                addedScore = (correctMultiplier * (correctAmmountOfActorsGuessed + 1)) * basePointValue; //(9*(2+1))*X = 9*3*X = 27X
                 break;
             case AudienceReaction.Meh:
-                addedScore = 2;
+                addedScore = (correctMultiplier * (correctAmmountOfActorsGuessed + 1)) * basePointValue;//(9*(1+1))*X = 9*2*X = 18X
                 break;
             case AudienceReaction.Fown:
-                addedScore = 1;
+                addedScore = (correctMultiplier * (correctAmmountOfActorsGuessed + 1)) * basePointValue;//(9*(0+1))*X = 9*1*X = 9X
                 break;
         }
 
