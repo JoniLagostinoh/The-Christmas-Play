@@ -7,12 +7,18 @@ public class WorldHorizontalLayout : MonoBehaviour
     [SerializeField] public bool centerAlign = true;
     [SerializeField] public bool DestroyOnStart = true;
 
+    private Vector3 realPosition;
 
     private void Awake()
     {
         if (DestroyOnStart) Destroy(this.GetComponent<WorldHorizontalLayout>());
+        realPosition = transform.localPosition;
     }
 
+    private void Start()
+    {
+        transform.position = realPosition;
+    }
     private void Update()
     {
         ArrangeChildren();

@@ -7,15 +7,19 @@ public class ActorSelection : MonoBehaviour
 {
     [SerializeField] private InputActionReference goRight, goLeft, selectButton;
 
+    [Header("Cursor")]
+    [SerializeField] private Transform cursor;
+    [SerializeField] private Vector3 cursorOffset = new Vector3(0f, 1.5f, 0f); // above the head
+
     private IReadOnlyList<BaseActor> actors = Array.Empty<BaseActor>();
     private int current;
     private int maxSelectable = StageDresser.placesPerScene;
 
     [SerializeField] public List<BaseActor> selectedActors = new();
-   
-    public event Action<BaseActor, bool> SelectionChanged; // tick/cross UI + Confirm button
 
-     public bool IsFull => selectedActors.Count >= maxSelectable;
+    public event Action<BaseActor, bool> SelectionChanged;
+
+    public bool IsFull => selectedActors.Count >= maxSelectable;
     public BaseActor Current => actors.Count == 0 ? null : actors[current];
 
     public void SetActors(IReadOnlyList<BaseActor> cast)
@@ -38,6 +42,7 @@ public class ActorSelection : MonoBehaviour
         goRight.action.started += OnRight;
         goLeft.action.started += OnLeft;
         selectButton.action.started += OnSelect;
+        if (cursor != null) cursor.gameObject.SetActive(true);
     }
 
     private void OnDisable()
@@ -45,25 +50,33 @@ public class ActorSelection : MonoBehaviour
         goRight.action.started -= OnRight;
         goLeft.action.started -= OnLeft;
         selectButton.action.started -= OnSelect;
+        if (cursor != null) cursor.gameObject.SetActive(false);   // hidden while the scene plays
     }
 
-    private void OnRight(InputAction.CallbackContext action) => Move(1);
-    private void OnLeft(InputAction.CallbackContext action) => Move(-1);
+    private void LateUpdate()
+    {
+        // LateUpdate so it runs after the layout/placement moved the actors this frame.
+        if (cursor == null) return;
+        var actor = Current;
+        if (actor == null) return;
+        cursor.position = actor.transform.position + cursorOffset;
+    }
+
+    private void OnRight(InputAction.CallbackContext _) => Move(1);
+    private void OnLeft(InputAction.CallbackContext _) => Move(-1);
 
     private void Move(int step)
     {
         if (actors.Count == 0) return;
         current = (current + step + actors.Count) % actors.Count;
-        Debug.LogWarning("Selected:" + actors[current].name);
     }
 
-    private void OnSelect(InputAction.CallbackContext action)
+    private void OnSelect(InputAction.CallbackContext _)
     {
-        
         var actor = Current;
         if (actor == null) return;
 
-        if (selectedActors.Remove(actor)) 
+        if (selectedActors.Remove(actor))
         {
             SelectionChanged?.Invoke(actor, false);
         }

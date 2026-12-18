@@ -14,12 +14,26 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Difficulty difficulty;
     [SerializeField, Min(1)] private int playChapters = 5;   // scenes before the game ends
     [SerializeField, Min(0f)] private float reactionTime = 2f;
-    [SerializeField, Min(1f)] private float promptDuration = 15f;
+    
+
     [Space]
+
+
     [SerializeField, Min(1f)] private int easyDiffChapterCount = 8;
     [SerializeField, Min(1f)] private int mediumDiffChapterCount = 15;
     [SerializeField, Min(1f)] private int hardDiffChapterCount = 20;
     [SerializeField, Min(1f)] private int masterDiffChapterCount = 30; //Halucinating difficulties rn, Reference to number of rounds in the Jam Quiz
+
+
+    [Space]
+
+
+    [SerializeField, Min(1f)] private float easyPromptDuration;
+    [SerializeField, Min(1f)] private float mediumPromptDuration;
+    [SerializeField, Min(1f)] private float hardPromptDuration;
+    [SerializeField, Min(1f)] private float masterPromptDuration;
+
+
     [SerializeField] private int basePointValue = 2;
 
     [Header("References")]
@@ -35,6 +49,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] public List<string> foundActors;
     [SerializeField] private int consecutiveWins = 0;
     [SerializeField] private int consecutiveLoses = 0;
+    [SerializeField] private float promptDuration;
 
     // Use later for UI
     public event Action<int, int, ScenePrompt> RoundStarted;   // chapter, total, prompt
@@ -71,26 +86,33 @@ public class GameManager : MonoBehaviour
         audience.ResetScore();
         Chapter = 0;
         cast.Assemble(difficulty, PlayableRoles);
-        UpdateChapterNumber(difficulty);
+        UpdateDataViaDifficulty(difficulty);
         selection.SetActors(cast.Active);
         NextRound();
     }
 
-    private void UpdateChapterNumber(Difficulty difficulty)
+    private void UpdateDataViaDifficulty(Difficulty difficulty)
     { //See? I can do Switch satements rather than Walls of Ifs
         switch (difficulty)
         {
             case Difficulty.Easy:
                 playChapters = easyDiffChapterCount;
+                promptDuration = easyPromptDuration;
                 break;
+
             case Difficulty.Medium:
                 playChapters = mediumDiffChapterCount;
+                promptDuration = mediumPromptDuration;
                 break;
+
             case Difficulty.Hard:
                 playChapters = hardDiffChapterCount;
+                promptDuration = hardPromptDuration;
                 break;
+
             case Difficulty.Master:
                 playChapters = masterDiffChapterCount;
+                promptDuration = masterPromptDuration;
                 break;
         }
             
@@ -151,7 +173,7 @@ public class GameManager : MonoBehaviour
 
     void AttributeScore(AudienceReaction audienceReaction, int correctAmmountOfActorsGuessed)
     {
-        int correctMultiplier = 9; //value derived from the Sequence (0->9, 1->18, 2->27)
+        int correctMultiplier = 9; //Sequence is (0->9, 1->18, 2->27), so multiplying makes sense
         int addedScore = 0;
         switch (audienceReaction)
         {
