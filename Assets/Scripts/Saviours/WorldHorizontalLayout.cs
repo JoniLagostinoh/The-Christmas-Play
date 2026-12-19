@@ -11,7 +11,7 @@ public class WorldHorizontalLayout : MonoBehaviour
 
     private void Awake()
     {
-        if (DestroyOnStart) Destroy(this.GetComponent<WorldHorizontalLayout>());
+       // if (DestroyOnStart) Destroy(this.GetComponent<WorldHorizontalLayout>());
         realPosition = transform.localPosition;
     }
 

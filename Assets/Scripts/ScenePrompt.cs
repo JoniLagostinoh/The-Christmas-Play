@@ -10,17 +10,5 @@ public class ScenePrompt : ScriptableObject
 
 
 
-    private void OnValidate()
-    {
-       
-     
-        if (roleA == roleB || defaultBadRole(roleA) || defaultBadRole(roleB))
-          Warning.Error("WARNING: " + this.name + " needs two different playable roles (" + prompt + ")");
 
-    }
-
-    bool defaultBadRole(ActorRole role)
-    {
-        return role == ActorRole.None;
-    }
 }
