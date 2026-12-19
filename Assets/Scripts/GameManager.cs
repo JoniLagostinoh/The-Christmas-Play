@@ -42,8 +42,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ActorSelection selection;
     [SerializeField] private StageDresser dresser;
     [SerializeField] private AudienceScore audience;
-    [SerializeField] private Transform[] stageSpots;   // exactly 2
     [SerializeField] private List<ScenePrompt> prompts;
+    
 
     [Space]
 
@@ -165,30 +165,39 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(backstageRiseTime);
 
 
-        dresser.DressStage(current, stageSpots);
-        int correct = ActorPlacer.Resolve(dresser.placesInScene, selection.selectedActors);
+        dresser.DressStage(current);
+        int correct = ActorPlacer.Resolve(dresser.Places, selection.selectedActors, cast.Active);
 
-        var reaction = audience.Judge(correct, dresser.placesInScene.Count);
+        var reaction = audience.Judge(correct, dresser.Places.Count);
         audience.ApplyBuff(correct);
-        print(reaction);
+        
         AttributeScore(reaction, correct);
         ReactionShown?.Invoke(reaction);
 
         yield return new WaitForSeconds(curtainAnimationTime);
 
         //Curtain Animation
-
+        print("Curtain Animationg here!");
         yield return new WaitForSeconds(reactionTime);
 
+        print(reaction);
+
+        //Reset actors' balls
+        foreach (var actor in cast.Active) 
+        {
+            actor.EmptyBalls();
+        }
 
 
         //Backstage Going back down
         backstageAnimator.SetBool(MoveBackgroundHash, false);
+
+
         yield return new WaitForSeconds(backstageLowerTime);
 
 
         dresser.UndressStage();
-        cast.SendAllBackstage();
+        
 
         if (Chapter >= playChapters) EndGame();
         else NextRound();

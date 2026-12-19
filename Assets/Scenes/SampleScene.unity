@@ -137,7 +137,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2967965678468174507, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -10.490001
+      value: -1.7700005
       objectReference: {fileID: 0}
     - target: {fileID: 2967965678468174507, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -171,16 +171,15 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4850858043711268771, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
---- !u!4 &60055221 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2967965678468174507, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
-  m_PrefabInstance: {fileID: 60055220}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &124576850
 GameObject:
   m_ObjectHideFlags: 0
@@ -220,7 +219,7 @@ MonoBehaviour:
   hardDiffChapterCount: 20
   masterDiffChapterCount: 30
   easyPromptDuration: 30
-  mediumPromptDuration: 10
+  mediumPromptDuration: 5
   hardPromptDuration: 30
   masterPromptDuration: 10
   basePointValue: 2
@@ -228,9 +227,6 @@ MonoBehaviour:
   selection: {fileID: 501553371}
   dresser: {fileID: 1724892768}
   audience: {fileID: 1356717258}
-  stageSpots:
-  - {fileID: 2058150551}
-  - {fileID: 60055221}
   prompts:
   - {fileID: 11400000, guid: be66479c4a61c03409cf50d6cd825378, type: 2}
   backstageAnimator: {fileID: 594383574}
@@ -401,6 +397,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 706b43fe1f0356b4db79f0184c098d56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseActor
+--- !u!114 &166470424 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4355544241970937222, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
+  m_PrefabInstance: {fileID: 60055220}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3233e9073b31306438727790ad224bd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActorPlace
 --- !u!4 &202537115 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 724841034467483116, guid: 5be667466e963e243819277b1061ca8f, type: 3}
@@ -613,6 +620,8 @@ MonoBehaviour:
   selectButton: {fileID: -8765887621580803353, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   cursor: {fileID: 417322627}
   cursorOffset: {x: 0, y: 2.5, z: 0}
+  emptyBall: {fileID: -8205379504367486913, guid: d571695a288bc6741acea539e68ed668, type: 3}
+  fullBall: {fileID: -4897911770645378619, guid: d571695a288bc6741acea539e68ed668, type: 3}
   selectedActors: []
 --- !u!4 &501553372
 Transform:
@@ -797,7 +806,7 @@ Transform:
   m_GameObject: {fileID: 594383572}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.14, z: 0}
+  m_LocalPosition: {x: 0, y: 0.13, z: 0}
   m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -1571,7 +1580,7 @@ Transform:
   m_GameObject: {fileID: 1641681721}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.9257418, z: 0}
+  m_LocalPosition: {x: 0, y: -1.4610949, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1607,6 +1616,7 @@ MonoBehaviour:
   - {fileID: 1523399050}
   - {fileID: 1718916526}
   logSecretRoles: 1
+  roleSpriteLibrary: {fileID: 11400000, guid: fe537c5050d927c48a1b4709b21e696b, type: 2}
 --- !u!114 &1641681725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1729,6 +1739,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageDresser
   actorPlacePrefab: {fileID: 4355544241970937222, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
+  places:
+  - {fileID: 2058150552}
+  - {fileID: 166470424}
   placesInScene: []
 --- !u!4 &1724892769
 Transform:
@@ -1750,11 +1763,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 724841034467483116, guid: 5be667466e963e243819277b1061ca8f, type: 3}
   m_PrefabInstance: {fileID: 1018696669}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &2058150551 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2967965678468174507, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
+--- !u!114 &2058150552 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4355544241970937222, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
   m_PrefabInstance: {fileID: 2138615939445017790}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3233e9073b31306438727790ad224bd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActorPlace
 --- !u!1001 &2116009637
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1850,7 +1869,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2967965678468174507, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -10.56
+      value: -1.84
       objectReference: {fileID: 0}
     - target: {fileID: 2967965678468174507, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1883,6 +1902,14 @@ PrefabInstance:
     - target: {fileID: 2967965678468174507, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4850858043711268771, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 509552847468482467, guid: cb8d1da03c56857469422a537750d25c, type: 3}
+    - target: {fileID: 4850858043711268771, guid: bbc1310773f5f234c9fcfc32dd52c3f9, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

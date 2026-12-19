@@ -11,6 +11,10 @@ public class ActorSelection : MonoBehaviour
     [SerializeField] private Transform cursor;
     [SerializeField] private Vector3 cursorOffset = new Vector3(0f, 1.5f, 0f); // above the head
 
+    [Header("Select UI Ball Sprite")]
+    [SerializeField] public Sprite emptyBall;
+    [SerializeField] public Sprite fullBall;
+
     private IReadOnlyList<BaseActor> actors = Array.Empty<BaseActor>();
     private int current;
     private int maxSelectable = StageDresser.placesPerScene;
@@ -78,10 +82,16 @@ public class ActorSelection : MonoBehaviour
 
         if (selectedActors.Remove(actor))
         {
+            actor.transform.GetChild(0).gameObject.TryGetComponent<SpriteRenderer>(out SpriteRenderer SelectUIBall);
+            SelectUIBall.sprite = emptyBall;
+
             SelectionChanged?.Invoke(actor, false);
         }
         else if (!IsFull)
         {
+            actor.transform.GetChild(0).gameObject.TryGetComponent<SpriteRenderer>(out SpriteRenderer SelectUIBall);
+            SelectUIBall.sprite = fullBall;
+
             selectedActors.Add(actor);
             SelectionChanged?.Invoke(actor, true);
         }

@@ -18,18 +18,17 @@ public class StageDresser : MonoBehaviour
 
 
     public const int placesPerScene = 2;
+    [SerializeField] private ActorPlace[] places;   // drag your 2 hand-placed places here
+
+    public IReadOnlyList<ActorPlace> Places => places;
 
     public List<ActorPlace> placesInScene = new();
 
 
 
-    public bool DressStage(ScenePrompt prompt, Transform[] spots)
+    public bool DressStage(ScenePrompt prompt)
     {
-        if (spots.Length != placesPerScene)
-        {
-            Debug.LogError($"Stage needs exactly {placesPerScene} spots (got {spots.Length})", this);
-            return false;
-        }
+        
 
         UndressStage();
 
@@ -42,23 +41,17 @@ public class StageDresser : MonoBehaviour
 
         for (int i = 0; i < placesPerScene; i++)
         {
-            var place = Instantiate(actorPlacePrefab, spots[i]);
-            place.Init(roles[i]);
-            placesInScene.Add(place);
+
+            places[i].Init(roles[i]);
         }
         return true;
     }
 
     public void UndressStage()
     {
-        foreach (var places in placesInScene)
-            if (places != null)
-            {
-                Destroy(places.gameObject);
-            }
-        placesInScene.Clear();
+        foreach (var placesVar in places)
+        placesVar.Clear();
     }
-
 
 
 

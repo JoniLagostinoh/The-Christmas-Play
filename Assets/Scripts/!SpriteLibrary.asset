@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6151e348db4dbaf4daccd7658f8875f2, type: 3}
+  m_Name: '!SpriteLibrary'
+  m_EditorClassIdentifier: Assembly-CSharp::RoleSpriteLibrary
+  entries:
+  - role: 1
+    sprite: {fileID: 509552847468482467, guid: cb8d1da03c56857469422a537750d25c, type: 3}
+  - role: 2
+    sprite: {fileID: 6685596752725176495, guid: cb8d1da03c56857469422a537750d25c, type: 3}
+  - role: 3
+    sprite: {fileID: -3902792281885329242, guid: cb8d1da03c56857469422a537750d25c, type: 3}
+  - role: 4
+    sprite: {fileID: 7413595166148895858, guid: cb8d1da03c56857469422a537750d25c, type: 3}

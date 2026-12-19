@@ -8,8 +8,9 @@ public class ActorPlace : MonoBehaviour
 {
 
 
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
-
+    private Sprite oldSprite;
 
     public ActorRole positionRole;
     public BaseActor OccupantActor;
@@ -26,8 +27,8 @@ public class ActorPlace : MonoBehaviour
         }
     }
 
+    
 
-         
 
 
     public void Init(ActorRole role)
@@ -39,6 +40,17 @@ public class ActorPlace : MonoBehaviour
 
     public void Place(BaseActor actor)
     {
+        OccupantActor = actor;
+        oldSprite = spriteRenderer.sprite;
+        spriteRenderer.sprite = actor.Sprite;
+        
+    }
 
+    public void Clear()
+    {
+       // OccupantActor = null;
+       
+        spriteRenderer.sprite = oldSprite;
+        
     }
 }
