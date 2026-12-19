@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76ed7be07fd1cb347ad628dfaf17d9eb, type: 3}
-  m_Name: TestScene
+  m_Name: P-E 2
   m_EditorClassIdentifier: Assembly-CSharp::ScenePrompt
-  prompt: "O Pai natal e o Rodolfo est\xE3o a divertir-se este Natal!"
+  prompt: "O Pai Natal e o Elfo Alfredo foram ler as cartas das crian\xE7as"
   roleA: 1
-  roleB: 2
+  roleB: 3

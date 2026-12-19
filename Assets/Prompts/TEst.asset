@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76ed7be07fd1cb347ad628dfaf17d9eb, type: 3}
   m_Name: TEst
   m_EditorClassIdentifier: Assembly-CSharp::ScenePrompt
-  prompt: "Pai Natal est\xE1 a divertir-se imenso com o Elfo hehehe"
+  prompt: O
   roleA: 1
   roleB: 3

@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76ed7be07fd1cb347ad628dfaf17d9eb, type: 3}
-  m_Name: treno
+  m_Name: E-R 1
   m_EditorClassIdentifier: Assembly-CSharp::ScenePrompt
-  prompt: "Pai Natal est\xE1 a divertir-se imenso com o Elfo hehehe"
-  roleA: 1
-  roleB: 4
+  prompt: "O Elfo Alfredo e o Rudolfo foram planear como levar os brinquedos no tren\xF3"
+  roleA: 3
+  roleB: 2

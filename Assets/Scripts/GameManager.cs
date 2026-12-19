@@ -54,6 +54,8 @@ public class GameManager : MonoBehaviour
     private static readonly int MoveBackgroundHash = Animator.StringToHash("MoveBackground");
 
     [Space]
+    [SerializeField, Min(0f)] private float signHoldTime = 1.5f;
+    [Space]
 
     [Header("Data Vizualization")]
     [SerializeField] public double totalScore = 0f;
@@ -71,7 +73,30 @@ public class GameManager : MonoBehaviour
     public int PlayChapters => playChapters;
 
     private ScenePrompt current, last;
-    
+
+
+
+    // Next to your other events
+    public event Action<float> PromptProgress;   // 0 -> 1 over promptDuration
+
+    IEnumerator WaitforPromptOnScreen(float duration)
+    {
+        PromptProgress?.Invoke(0f);
+
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            PromptProgress?.Invoke(t / duration);
+            yield return null;
+        }
+
+        PromptProgress?.Invoke(1f);
+        print("Time's Up!");
+        OnConfirm();
+    }
+
+
+
+
 
     private void Start()
     {
@@ -174,13 +199,24 @@ public class GameManager : MonoBehaviour
         AttributeScore(reaction, correct);
         ReactionShown?.Invoke(reaction);
 
-        yield return new WaitForSeconds(curtainAnimationTime);
-
         //Curtain Animation
         print("Curtain Animationg here!");
+        yield return new WaitForSeconds(curtainAnimationTime);
+
+        //Signs Up here!
+        print(reaction);
         yield return new WaitForSeconds(reactionTime);
 
-        print(reaction);
+        yield return audience.ShowSign(reaction);
+        yield return new WaitForSeconds(signHoldTime);
+
+        foreach (var actor in cast.Active) actor.EmptyBalls();
+
+       audience.HideSign();   // drops while the backstage lowers
+        backstageAnimator.SetBool(MoveBackgroundHash, false);
+
+
+        yield return new WaitForSeconds(backstageLowerTime);
 
         //Reset actors' balls
         foreach (var actor in cast.Active) 
@@ -217,7 +253,7 @@ public class GameManager : MonoBehaviour
             case AudienceReaction.Meh:
                 addedScore = (correctMultiplier * (correctAmmountOfActorsGuessed + 1)) * basePointValue;//(9*(1+1))*X = 9*2*X = 18X
                 break;
-            case AudienceReaction.Fown:
+            case AudienceReaction.Frown:
                 addedScore = (correctMultiplier * (correctAmmountOfActorsGuessed + 1)) * basePointValue;//(9*(0+1))*X = 9*1*X = 9X
                 break;
         }
