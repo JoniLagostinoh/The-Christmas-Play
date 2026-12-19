@@ -14,7 +14,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Difficulty difficulty;
     [SerializeField, Min(1)] private int playChapters = 5;   // scenes before the game ends
     [SerializeField, Min(0f)] private float reactionTime = 2f;
-    
+    [SerializeField] private float curtainAnimationTime;
+
 
     [Space]
 
@@ -44,6 +45,16 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform[] stageSpots;   // exactly 2
     [SerializeField] private List<ScenePrompt> prompts;
 
+    [Space]
+
+    [Header("Backstage Animation")]
+    [SerializeField] private Animator backstageAnimator;
+    [SerializeField] private float backstageRiseTime = 0.75f;   // must match clip length (idk why?)
+    [SerializeField] private float backstageLowerTime = 0.75f;
+    private static readonly int MoveBackgroundHash = Animator.StringToHash("MoveBackground");
+
+    [Space]
+
     [Header("Data Vizualization")]
     [SerializeField] public double totalScore = 0f;
     [SerializeField] public List<string> foundActors;
@@ -60,9 +71,7 @@ public class GameManager : MonoBehaviour
     public int PlayChapters => playChapters;
 
     private ScenePrompt current, last;
-
     
-
 
     private void Start()
     {
@@ -151,6 +160,11 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator RunScene()
     {
+        // Rise Backstage
+        backstageAnimator.SetBool(MoveBackgroundHash, true);
+        yield return new WaitForSeconds(backstageRiseTime);
+
+
         dresser.DressStage(current, stageSpots);
         int correct = ActorPlacer.Resolve(dresser.placesInScene, selection.selectedActors);
 
@@ -158,10 +172,20 @@ public class GameManager : MonoBehaviour
         audience.ApplyBuff(correct);
         print(reaction);
         AttributeScore(reaction, correct);
-
         ReactionShown?.Invoke(reaction);
 
+        yield return new WaitForSeconds(curtainAnimationTime);
+
+        //Curtain Animation
+
         yield return new WaitForSeconds(reactionTime);
+
+
+
+        //Backstage Going back down
+        backstageAnimator.SetBool(MoveBackgroundHash, false);
+        yield return new WaitForSeconds(backstageLowerTime);
+
 
         dresser.UndressStage();
         cast.SendAllBackstage();
