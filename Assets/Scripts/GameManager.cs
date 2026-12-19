@@ -65,7 +65,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float promptDuration;
 
     // Use later for UI
-    public event Action<int, int, ScenePrompt> RoundStarted;   // chapter, total, prompt
+    public event Action<int, int, ScenePrompt, double> RoundStarted;   // chapter, total, prompt, score
     public event Action<AudienceReaction> ReactionShown;
     public event Action<double, int> GameEnded;                // score, max possible
 
@@ -100,22 +100,23 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        totalScore = 0f;
-        consecutiveLoses = 0;
-        consecutiveWins = 0;
-
-
-        StartGame();
+       selection.enabled = false;
     }
 
 
-    public void StartGame()
+    public void StartGame(Difficulty runDifficulty)
     {
         if (prompts.Count == 0)
         {
             Debug.LogError("GameManager has no prompts assigned");
             return;
         }
+
+        difficulty = runDifficulty;
+        StopAllCoroutines();
+        totalScore = 0f;
+        consecutiveLoses = 0;
+        consecutiveWins = 0;
 
         audience.ResetScore();
         Chapter = 0;
@@ -166,7 +167,7 @@ public class GameManager : MonoBehaviour
         selection.BeginSelection(StageDresser.placesPerScene);
         selection.enabled = true;
         StartCoroutine(WaitforPromptOnScreen(promptDuration));
-        RoundStarted?.Invoke(Chapter, playChapters, current);
+        RoundStarted?.Invoke(Chapter, playChapters, current, totalScore);
     }
 
     // Activated when the Time runs out
@@ -176,6 +177,8 @@ public class GameManager : MonoBehaviour
         selection.enabled = false;
         StartCoroutine(RunScene());
     }
+
+
 
     private IEnumerator RunScene()
     {
@@ -193,24 +196,25 @@ public class GameManager : MonoBehaviour
         AttributeScore(reaction, correct);
         ReactionShown?.Invoke(reaction);
 
-        //Curtain Animation
-        print("Curtain Animationg here!");
-        yield return new WaitForSeconds(curtainAnimationTime);
 
-        //Signs Up here!
-        print(reaction);
+
+        print("Curtain Animationg here!");
         yield return new WaitForSeconds(reactionTime);
 
-        yield return audience.ShowSign(reaction);
-        yield return new WaitForSeconds(signHoldTime);
+
+
+        yield return audience.ShowSign(reaction);          // waits for the rise
+        yield return new WaitForSeconds(signHoldTime);     // how long the signs stay up
+
+
 
         foreach (var actor in cast.Active) actor.EmptyBalls();
 
-       audience.HideSign();   // drops while the backstage lowers
+        StartCoroutine(audience.HideSign());               // drops while the backstage lowers
         backstageAnimator.SetBool(MoveBackgroundHash, false);
-
-
         yield return new WaitForSeconds(backstageLowerTime);
+
+
 
         //Reset actors' balls
         foreach (var actor in cast.Active) 
