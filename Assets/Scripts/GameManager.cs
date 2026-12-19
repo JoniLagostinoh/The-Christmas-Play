@@ -152,13 +152,7 @@ public class GameManager : MonoBehaviour
             
     }
 
-    IEnumerator WaitforPromptOnScreen(float duration)
-    {
-            yield return new WaitForSeconds(duration);
-        print("Time's Up!");
-        OnConfirm();
-    }
-
+ 
 
     private void NextRound()
     {
